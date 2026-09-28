@@ -1,6 +1,10 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+<<<<<<< HEAD
 --- !u!114 &-3569376240853765183
+=======
+--- !u!114 &-4460629020938896757
+>>>>>>> ccaf0cc37c75200729108da21a5217d79f324448
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
@@ -21,7 +25,11 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_SG_Puddle2
+<<<<<<< HEAD
   m_Shader: {fileID: -6465566751694194690, guid: e1afccf9111a920448064bdedc737917, type: 3}
+=======
+  m_Shader: {fileID: -6465566751694194690, guid: 4cd9358c43bb1014690ca844b780d4bf, type: 3}
+>>>>>>> ccaf0cc37c75200729108da21a5217d79f324448
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -77,12 +85,21 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+<<<<<<< HEAD
     - _SampleTexture2D_2e19cbc41d2d448ea8b78116060687dd_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: ef2b7052eedb18446b75abe1dfdcbfab, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_5d4c6ea0e4dc4b3fa3a6927cb5dd75bb_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: f4b2e17b9ede7ac4ca3af3d8a56a956b, type: 3}
+=======
+    - _SampleTexture2D_99d8689c670f49798321cffbc984a6a8_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: bbcd580dfaa8c6d43b4e0770a8e660aa, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_e9174f4410e145f78d5e3ad3e9bea728_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 4c2eb7ffec4d50c42919d663076cc3c7, type: 3}
+>>>>>>> ccaf0cc37c75200729108da21a5217d79f324448
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
