@@ -1,5 +1,25 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+--- !u!114 &-9191661851194231781
+=======
+--- !u!114 &-4890912312269013323
+>>>>>>> b2b323363da647adb22d96fe10f9a4bbe10b2076
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
+>>>>>>> 1738ad076317bf0490e8eb8557f2a063e156cd71
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -8,7 +28,15 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_SG_Puddle2
+<<<<<<< HEAD
   m_Shader: {fileID: -6465566751694194690, guid: e3706f2d0f0f1e14bb5b64a3bdf40fc6, type: 3}
+=======
+<<<<<<< HEAD
+  m_Shader: {fileID: -6465566751694194690, guid: 324e77f48b6239841ba04fbcd4b8bd2e, type: 3}
+=======
+  m_Shader: {fileID: -6465566751694194690, guid: 91ce6e95669ff9a4297364eee4d17641, type: 3}
+>>>>>>> b2b323363da647adb22d96fe10f9a4bbe10b2076
+>>>>>>> 1738ad076317bf0490e8eb8557f2a063e156cd71
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -64,6 +92,7 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+<<<<<<< HEAD
     - _SampleTexture2D_0d07b09aabdb4353b7ea9ef27897c423_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: 65fe392a2190c064cb9c90323ede5a59, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -72,6 +101,35 @@ Material:
         m_Texture: {fileID: 2800000, guid: 11dd9400eb1a4a043ad26d2bea9fd03c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+=======
+<<<<<<< HEAD
+    - _SampleTexture2D_0450715dbd82420b8364eb264643f130_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: bbcd580dfaa8c6d43b4e0770a8e660aa, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_85cc86ac4be04ebaab48a50e8e7dd1a7_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 4c2eb7ffec4d50c42919d663076cc3c7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_d0eb28c47074440fa3633733e9ab418b_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: bbcd580dfaa8c6d43b4e0770a8e660aa, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_d6b095337fe54a7cb580f4388e5c929b_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 4c2eb7ffec4d50c42919d663076cc3c7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+=======
+    - _SampleTexture2D_67c17929654a4813a9ea34d190270d4e_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 4c2eb7ffec4d50c42919d663076cc3c7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_e8baaef354614591ac9b6c8926e7fb5a_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: bbcd580dfaa8c6d43b4e0770a8e660aa, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+>>>>>>> b2b323363da647adb22d96fe10f9a4bbe10b2076
+>>>>>>> 1738ad076317bf0490e8eb8557f2a063e156cd71
     - _SpecGlossMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -105,7 +163,11 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
+<<<<<<< HEAD
     - _Float: 0
+=======
+    - _Float: 0.5
+>>>>>>> 1738ad076317bf0490e8eb8557f2a063e156cd71
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -131,6 +193,7 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+<<<<<<< HEAD
 --- !u!114 &2266275449952581797
 MonoBehaviour:
   m_ObjectHideFlags: 11
@@ -144,3 +207,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
   version: 10
+=======
+>>>>>>> 1738ad076317bf0490e8eb8557f2a063e156cd71

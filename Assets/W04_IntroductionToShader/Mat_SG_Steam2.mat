@@ -1,6 +1,10 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+<<<<<<< HEAD
 --- !u!114 &-4156154618890219717
+=======
+--- !u!114 &-1936582958749540913
+>>>>>>> 1738ad076317bf0490e8eb8557f2a063e156cd71
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
@@ -21,7 +25,11 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_SG_Steam2
+<<<<<<< HEAD
   m_Shader: {fileID: -6465566751694194690, guid: 43d9e34287b7efc469aa1cf54e4d3023, type: 3}
+=======
+  m_Shader: {fileID: -6465566751694194690, guid: 38b652436d86aea49a3d4c0f190ce58e, type: 3}
+>>>>>>> 1738ad076317bf0490e8eb8557f2a063e156cd71
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -77,7 +85,15 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+<<<<<<< HEAD
     - _SampleTexture2D_5be39a8411db4056af1a17f6f0f838de_Texture_1_Texture2D:
+=======
+    - _SampleTexture2D_716d103b289c4a4ab1cf115e5c9822b0_Texture_1_Texture2D:
+        m_Texture: {fileID: 10300, guid: 0000000000000000f000000000000000, type: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_b3e675a5917147b8b23f65971902bb05_Texture_1_Texture2D:
+>>>>>>> 1738ad076317bf0490e8eb8557f2a063e156cd71
         m_Texture: {fileID: 10300, guid: 0000000000000000f000000000000000, type: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
