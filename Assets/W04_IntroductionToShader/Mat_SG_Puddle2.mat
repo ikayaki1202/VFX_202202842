@@ -1,5 +1,21 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+<<<<<<< HEAD
+=======
+--- !u!114 &-1187517163345835099
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
+>>>>>>> 6c9dc9b87fcacf5fce6be1e3cda6602a02db976f
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -8,7 +24,11 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_SG_Puddle2
+<<<<<<< HEAD
   m_Shader: {fileID: -6465566751694194690, guid: 22f4388ca0dcfb2469d6e0767bd6cbf3, type: 3}
+=======
+  m_Shader: {fileID: -6465566751694194690, guid: 71f154a3a30b48f44afc26d4e870d709, type: 3}
+>>>>>>> 6c9dc9b87fcacf5fce6be1e3cda6602a02db976f
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -64,12 +84,21 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+<<<<<<< HEAD
     - _SampleTexture2D_2558a7108e9c4dcba51436832fe5c7de_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: bbcd580dfaa8c6d43b4e0770a8e660aa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_510ef4b06d234a3598b29b486e699ecc_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: 4c2eb7ffec4d50c42919d663076cc3c7, type: 3}
+=======
+    - _SampleTexture2D_4b20eba31ba04024b611e57bebe13db8_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 9efb91a4a6005504a8174aa55349acba, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_d9c867424e7a4f74bb17ca4589725952_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 0aa04658072f0b0419fa00807a42ddf8, type: 3}
+>>>>>>> 6c9dc9b87fcacf5fce6be1e3cda6602a02db976f
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -131,6 +160,7 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+<<<<<<< HEAD
 --- !u!114 &552787226899419698
 MonoBehaviour:
   m_ObjectHideFlags: 11
@@ -144,3 +174,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
   version: 10
+=======
+>>>>>>> 6c9dc9b87fcacf5fce6be1e3cda6602a02db976f
