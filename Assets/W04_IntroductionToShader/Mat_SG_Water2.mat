@@ -8,7 +8,11 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_SG_Water2
+<<<<<<< HEAD
   m_Shader: {fileID: -6465566751694194690, guid: eb80280997554ae49a52cf1811c5a5f5, type: 3}
+=======
+  m_Shader: {fileID: -6465566751694194690, guid: c6a4dd692da2c7e4cbcdde83a7624de8, type: 3}
+>>>>>>> b2b323363da647adb22d96fe10f9a4bbe10b2076
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -64,8 +68,13 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+<<<<<<< HEAD
     - _SampleTexture2D_bb57700c0ab54b4380ee8b5bdaff58dd_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: 4c2eb7ffec4d50c42919d663076cc3c7, type: 3}
+=======
+    - _SampleTexture2D_5290a6bf69ae40e887f03e96180b7b3d_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 356dda72c57523c4391849e8152e3ebd, type: 3}
+>>>>>>> b2b323363da647adb22d96fe10f9a4bbe10b2076
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -116,10 +125,17 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
+<<<<<<< HEAD
     - _WA: 0
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
+=======
+    - _WorkflowMode: 1
+    - _XRMotionVectorsPass: 1
+    - _ZWrite: 1
+    - _water_Alpha: 0
+>>>>>>> b2b323363da647adb22d96fe10f9a4bbe10b2076
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
@@ -127,7 +143,11 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+<<<<<<< HEAD
 --- !u!114 &2527099711930207038
+=======
+--- !u!114 &4544348500712534009
+>>>>>>> b2b323363da647adb22d96fe10f9a4bbe10b2076
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
