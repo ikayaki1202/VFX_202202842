@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: May_SG_Steam2
-  m_Shader: {fileID: -6465566751694194690, guid: aeef55ca2091a4845986363f5af226f9, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: c8bd0862426a6ad4eaa75ec15f6c2726, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -62,6 +62,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_029851dbfc6a4e00a5623e002e11f811_Texture_1_Texture2D:
+        m_Texture: {fileID: 10300, guid: 0000000000000000f000000000000000, type: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_b84cdf36b10244b58b6316606d8c51d2_Texture_1_Texture2D:
