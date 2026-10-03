@@ -256,9 +256,6 @@ GameObject:
   - component: {fileID: 3467694087243717928}
   - component: {fileID: 2505186429408532990}
   - component: {fileID: 1774170527419931543}
-  - component: {fileID: 6538134913648059408}
-  - component: {fileID: 6744315836319677954}
-  - component: {fileID: 1629986481869337654}
   m_Layer: 3
   m_Name: DesktopRig
   m_TagString: Untagged
@@ -296,10 +293,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlatformRigReferences
   CurrentPlatform: 0
   MainCamera: {fileID: 7322716364113156295}
-  PointingHand: {fileID: 3202897036366687501}
-  TeleportHand: {fileID: 1464893601905369636}
-  ItemHolder: {fileID: 3202897036366687501}
-  GrabHolder: {fileID: 3202897036366687501}
+  PointingHand: {fileID: 1464893601905369636}
+  TeleportHand: {fileID: 3202897036366687501}
+  ItemHolder: {fileID: 1464893601905369636}
+  GrabHolder: {fileID: 1464893601905369636}
 --- !u!114 &2505186429408532990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,73 +310,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_LookBehavior
   VerticalClampAngle: 80
-  PointingHand: {fileID: 3891168493188298287}
---- !u!114 &1774170527419931543
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145838410248217761}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 806faf8ba870c5349bf63993c1d20e3e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player_LookController
-  LookAction:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Look
-      m_Type: 0
-      m_ExpectedControlType: Vector2
-      m_Id: 563c428b-4576-4f71-9994-a60f1b726914
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: 317c35ea-5a70-482c-aa2d-a04273bde50e
-        m_Path: <Mouse>/delta
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Look
-        m_Flags: 0
-      m_Flags: 0
-      m_Priority: 0
-    m_Reference: {fileID: 0}
---- !u!114 &6538134913648059408
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145838410248217761}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba51dcbfcf790924cb48f157163ca5ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlatformRigReferences
-  CurrentPlatform: 0
-  MainCamera: {fileID: 7322716364113156295}
   PointingHand: {fileID: 1464893601905369636}
-  TeleportHand: {fileID: 3202897036366687501}
-  ItemHolder: {fileID: 1464893601905369636}
-  GrabHolder: {fileID: 1464893601905369636}
---- !u!114 &6744315836319677954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145838410248217761}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 115570e4a2287824cbdf54e3723cfa0a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player_LookBehavior
-  VerticalClampAngle: 80
-  PointingHand: {fileID: 3891168493188298287}
---- !u!114 &1629986481869337654
+--- !u!114 &1774170527419931543
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
