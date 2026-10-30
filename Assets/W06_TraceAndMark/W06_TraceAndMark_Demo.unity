@@ -131908,7 +131908,7 @@ MonoBehaviour:
     lifetime: 2
     alignToSurface: 1
   - prefab: {fileID: 917414906225264090, guid: d1d78f8b834b2b445b7c8d2aaecbc248, type: 3}
-    lifetime: 10
+    lifetime: 0
     alignToSurface: 1
   surfaceCollider: {fileID: 1250725521}
   traceBackDistance: 5
