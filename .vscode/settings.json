@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "FORK_KNU_VFX_2026Q3.slnx"
+    "dotnet.defaultSolution": "KNU_VFX_2026Q3.slnx"
 }
