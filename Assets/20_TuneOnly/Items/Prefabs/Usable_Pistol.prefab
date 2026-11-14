@@ -205,9 +205,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Usable_Firearm
   Mode: 0
   AllowModeSwitch: 0
-  FireRate: 0.5
+  FireRate: 0.12
   BulletPrefab: {fileID: 62805313837036883, guid: c8a3c2b92ea61e84aa87a4f79f2eddcb, type: 3}
-  BulletSpeed: 20
+  BulletSpeed: 10
   OnFired:
     m_PersistentCalls:
       m_Calls: []

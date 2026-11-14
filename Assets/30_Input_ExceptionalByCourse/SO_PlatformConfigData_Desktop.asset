@@ -21,7 +21,7 @@ MonoBehaviour:
   Friction: 0.9
   ClimbSpeed: 1.2
   ClimbOffset: 0.1
-  JumpHeight: 1
+  JumpHeight: 2
   MantleCheckDistance: 0.6
   MantleMaxLedgeDrop: 1.5
   MantleDuration: 0.25
@@ -38,5 +38,3 @@ MonoBehaviour:
   PullArrivalThreshold: 0.05
   MaxThrowSpeed: 15
   AimLineWidth: 0.01
-  UseAimedThrow: 1
-  AimedThrowSpeed: 12

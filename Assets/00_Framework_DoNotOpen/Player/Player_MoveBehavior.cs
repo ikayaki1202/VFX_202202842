@@ -45,23 +45,8 @@ public class Player_MoveBehavior : MonoBehaviour
             HandleMoveState(state);
         }
 
-        if (!isMantling) // 추가: 맨틀 진행/시작 중엔 CharacterController.Move 자체를 건너뜀
-            character.Move(moveVelocity * Time.deltaTime);
+        character.Move(moveVelocity * Time.deltaTime);
     }
-    // void Update()
-    // {
-    //     if (input == null || character == null || !character.enabled) return;
-
-    //     var state = playerState.CurrentPlayerState;
-
-    //     if (state != PlayerState.Teleport)
-    //     {
-    //         HandleSnapTurn();
-    //         HandleMoveState(state);
-    //     }
-
-    //     character.Move(moveVelocity * Time.deltaTime);
-    // }
 
     void HandleMoveState(PlayerState state)
     {

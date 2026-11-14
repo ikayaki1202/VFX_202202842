@@ -46,8 +46,4 @@ public class SO_PlatformConfigData : ScriptableObject
 
     [Header("Aim Visuals (Point/Grab 공용)")]
     public float AimLineWidth = 0.01f;
-
-    [Header("투척 방식")]
-    public bool UseAimedThrow = false;   // Desktop=true, XR=false로 각 애셋에서 설정
-    public float AimedThrowSpeed = 12f;  // 조준 던지기 시 고정 속도
 }

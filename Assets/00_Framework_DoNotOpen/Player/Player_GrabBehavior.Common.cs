@@ -61,6 +61,7 @@ public partial class Player_GrabBehavior
     }
 
     // ---------- Drop ----------
+
     private void DoDrop()
     {
         if (playerState.HandlingObject == null) return;
@@ -72,24 +73,11 @@ public partial class Player_GrabBehavior
         {
             heldRigidbody.isKinematic = false;
 
-            var config = playerConfig.PlatformConfigData;
-            Vector3 throwVelocity;
-
-            if (config.UseAimedThrow)
-            {
-                // Desktop: 마우스 가속도 대신 조준 방향으로 고정 속도 — 정밀 조준 가능
-                Vector3 aimDirection = playerConfig.PlayerCamera.forward;
-                throwVelocity = aimDirection * config.AimedThrowSpeed;
-            }
-            else
-            {
-                // XR: 기존 방식 그대로 — 실제 팔 스윙 속도 반영
-                float multiplier = heldGrabbable?.ThrowForceMultiplier ?? 1f;
-                throwVelocity = Vector3.ClampMagnitude(handVelocity * multiplier, config.MaxThrowSpeed);
-            }
-
+            float multiplier = heldGrabbable?.ThrowForceMultiplier ?? 1f;
+            Vector3 throwVelocity = Vector3.ClampMagnitude(handVelocity * multiplier, playerConfig.PlatformConfigData.MaxThrowSpeed);
             heldRigidbody.linearVelocity = throwVelocity;
 
+            // 신규: 투척형 핸들러가 있으면 던짐 통지
             if (heldTransform.TryGetComponent<IThrowableHandler>(out var throwHandler))
             {
                 throwHandler.OnThrown(gameObject, throwVelocity);
@@ -98,30 +86,6 @@ public partial class Player_GrabBehavior
 
         ClearHeldState();
     }
-    // private void DoDrop()
-    // {
-    //     if (playerState.HandlingObject == null) return;
-
-    //     playerState.HandlingObject.transform.SetParent(null);
-    //     heldGrabbable?.OnRelease(gameObject);
-
-    //     if (heldRigidbody != null)
-    //     {
-    //         heldRigidbody.isKinematic = false;
-
-    //         float multiplier = heldGrabbable?.ThrowForceMultiplier ?? 1f;
-    //         Vector3 throwVelocity = Vector3.ClampMagnitude(handVelocity * multiplier, playerConfig.PlatformConfigData.MaxThrowSpeed);
-    //         heldRigidbody.linearVelocity = throwVelocity;
-
-    //         // 신규: 투척형 핸들러가 있으면 던짐 통지
-    //         if (heldTransform.TryGetComponent<IThrowableHandler>(out var throwHandler))
-    //         {
-    //             throwHandler.OnThrown(gameObject, throwVelocity);
-    //         }
-    //     }
-
-    //     ClearHeldState();
-    // }
 
     private void ClearHeldState()
     {
