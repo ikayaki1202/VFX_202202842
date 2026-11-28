@@ -6,6 +6,9 @@ TagManager:
   tags:
   - ClimbableCliff
   - ClimbableLadder
+  - Bullet
+  - W11_Bullet_Impact
+  - W11_Bolt_Impact
   layers:
   - Default
   - TransparentFX
