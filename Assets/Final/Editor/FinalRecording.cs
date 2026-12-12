@@ -12,7 +12,13 @@ public static class FinalRecording
     static RecorderController controller;
     static int startingFrame;
     static double start;
+    public static void Probe(){
+        EditorSceneManager.OpenScene(FinalStudio.Scene);
+        SessionState.SetBool(FinalRehearsal.Controls,true);
+        EditorApplication.delayCall+=()=>EditorApplication.delayCall+=()=>EditorApplication.EnterPlaymode();
+    }
     public static void Trial()=>Begin(true,true);
+    public static void BakePreview(){FinalDungeon.Bake();Trial();}
     public static void Render()=>Begin(false,true);
     [MenuItem("Tools/Final/Record one-take 1080p")]
     public static void FromMenu(){if(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) Begin(false,false);}
@@ -44,7 +50,7 @@ public static class FinalRecording
             movie.CaptureAudio=true;
             movie.ImageInputSettings=new GameViewInputSettings{ OutputWidth=draft?1280:1920,OutputHeight=draft?720:1080 };
             movie.OutputFile=path.Replace('\\','/');
-            settings.AddRecorderSettings(movie);settings.SetRecordModeToFrameInterval(0,84*fps-1);
+            settings.AddRecorderSettings(movie);settings.SetRecordModeToFrameInterval(0,87*fps-1);
             settings.FrameRate=fps;settings.CapFrameRate=false;
             controller=new RecorderController(settings);controller.PrepareRecording();
             controller.StartRecording();startingFrame=Time.frameCount;start=EditorApplication.timeSinceStartup;

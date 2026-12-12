@@ -11,6 +11,11 @@ public sealed class FinalRehearsal:MonoBehaviour
 {
     public const string Active="DragonTreasure.Final.Take";
     Gamepad pad;
+    Keyboard keys;
+    Mouse mouse;
+    bool offSeen,onSeen;
+    public const string Controls="DragonTreasure.Final.Check";
+    static bool Checking=>SessionState.GetBool(Controls,false);
     FinalMission game;
     float t;
     int check;
@@ -41,32 +46,78 @@ public sealed class FinalRehearsal:MonoBehaviour
         new(36.3f,3.63f,16.02f,.62f,1.84f,21),
         new(38.84f,3.4f,16.29f,.31f,.55f,19),
         new(41,2.79f,16.23f,-.59f,.32f,18.7f),
-        new(43.5f,.55f,16.03f,-1.58f,.47f,18.78f),
-        new(46.54f,-3.41f,16.9f,-3.64f,1.95f,23.5f),
-        new(49.44f,-3.92f,18.51f,-3.87f,1.84f,23.5f),
-        new(51.9f,-3.92f,18.66f,-4.16f,2.06f,23.5f),
-        new(54.74f,-3.51f,18.78f,-3.42f,1.8f,23.5f),
-        new(57.41f,-3.68f,18.96f,-4.32f,2.54f,23.5f),
-        new(58.45f,-3.71f,19,-4.42f,2.61f,23.5f),
-        new(60.95f,-3.94f,19.09f,-3.2f,1.34f,23.5f),
-        new(63.54f,-3.94f,19.3f,-3.8f,1.86f,25.9f),
-        new(66.6f,-3.8f,21.39f,-3.8f,1.53f,27.2f),
-        new(69.56f,-3.88f,24.12f,-3.8f,1.63f,27.2f),
-        new(72.5f,-3.61f,24.47f,-3.8f,1.65f,27.2f),
-        new(84.0f,-3.61f,24.47f,-3.8f,1.65f,27.2f)
+        new(43.4f,.38f,16.13f,-1.57f,.61f,18.76f),
+        new(45.65f,-2.75f,17.86f,-9.78f,1.69f,18.62f),
+        new(49.52f,-5.92f,18.64f,-11,1.94f,18.85f),
+        new(51.9f,-6.16f,18.75f,-11,2.14f,18.41f),
+        new(54.74f,-6.18f,19.06f,-11,1.78f,19.13f),
+        new(57.41f,-6.4f,18.88f,-11,2.49f,18.27f),
+        new(58.45f,-6.43f,18.91f,-11,2.63f,18.21f),
+        new(60.95f,-6.67f,18.69f,-11,1.38f,19.41f),
+        new(63.54f,-6.85f,18.65f,-13.62f,2.12f,18.8f),
+        new(66.6f,-9.39f,18.82f,-18.7f,1.91f,18.8f),
+        new(69.9f,-12.84f,18.74f,-18.7f,2.04f,18.8f),
+        new(73.5f,-15.75f,18.97f,-18.7f,1.79f,18.8f),
+        new(75.95f,-15.85f,18.96f,-18.7f,1.79f,18.8f),
+        new(87.0f,-15.85f,18.96f,-18.7f,1.79f,18.8f)
     };
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Attach()
     {
-        if(!SessionState.GetBool(Active,false))return;
+        if(!SessionState.GetBool(Active,false)&&!Checking)return;
         var g=FindFirstObjectByType<FinalMission>();if(g)g.gameObject.AddComponent<FinalRehearsal>();
     }
     void Awake(){
         game=GetComponent<FinalMission>();
+        if(Checking){
+            var config=Instantiate(InputSystem.settings);
+            config.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+            config.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            InputSystem.settings=config;
+            keys=InputSystem.AddDevice<Keyboard>("CheckKeys");
+            mouse=InputSystem.AddDevice<Mouse>("CheckMouse");
+            Time.captureFramerate=30;
+            return;
+        }
         pad=InputSystem.AddDevice<Gamepad>("FinalRehearsalPad");
         game.ReplayPad=pad;Application.runInBackground=true;
     }
-    void OnDestroy(){if(pad!=null&&pad.added)InputSystem.RemoveDevice(pad);}
+    void OnDestroy(){
+        if(pad!=null&&pad.added)InputSystem.RemoveDevice(pad);
+        if(keys!=null&&keys.added)InputSystem.RemoveDevice(keys);
+        if(mouse!=null&&mouse.added)InputSystem.RemoveDevice(mouse);
+    }
+    void CheckInputs(Vector3 local,Vector2 delta,bool shooting,float dt)
+    {
+        keys.MakeCurrent();mouse.MakeCurrent();
+        KeyboardState k=new KeyboardState();
+        float min=dt*2.27f;
+        if(local.z>min)k.Set(Key.W,true);if(local.z< -min)k.Set(Key.S,true);
+        if(local.x>min)k.Set(Key.D,true);if(local.x< -min)k.Set(Key.A,true);
+        if(Shot(1)||Shot(2))k.Set(Key.L,true);
+        if(Shot(76.5f))k.Set(Key.E,true);
+        if(t>=55.65f)k.Set(Key.Digit2,true);
+        if(t>=12&&t<13)k.Set(Key.Digit2,true);
+        if(t>=13&&t<14)k.Set(Key.Digit1,true);
+        InputSystem.QueueStateEvent(keys,k);
+        var m=new MouseState{delta=delta/.085f}.WithButton(MouseButton.Left,shooting||Shot(12.63f));
+        InputSystem.QueueStateEvent(mouse,m);
+        InputSystem.Update();
+        if(t<4&&t>=check-.01f) Debug.Log($"[Keys] Current {Keyboard.current==keys}/{Mouse.current==mouse} enabled={keys.enabled}/{mouse.enabled} W={keys.wKey.ReadValue()}, delta={mouse.delta.ReadValue()}");
+        if((Shot(1)||Shot(76.5f))&&t%1<.095f)Debug.Log($"[Keys] L={keys.lKey.ReadValue()}, edge={keys.lKey.wasPressedThisFrame} E={keys.eKey.wasPressedThisFrame}");
+        if(t>1.55f&&t<2.8f){
+            var field=typeof(FinalLabel).GetField("show",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+            bool show=(bool)field.GetValue(null);
+            if(t<2&&!show)offSeen=true;
+            if(t>2.5f&&show)onSeen=true;
+        }
+        if(t>85){
+            bool pass=game.Alarm&&game.Hits==3&&game.Deflected==2&&game.Cuts==4&&game.Retrieved&&offSeen&&onSeen&&!game.Assisted;
+            Debug.Log($"[Keys] Manual path complete {pass} L off {offSeen} on {onSeen} locked {Cursor.lockState} hits {game.Hits} cuts {game.Cuts} taken {game.Retrieved}");
+            SessionState.SetBool(Controls,false);
+            EditorApplication.Exit(pass?0:5);
+        }
+    }
     bool Shot(float when)=>t>=when && t<when+.16f;
     void Update(){
         float dt=Time.deltaTime;if(dt<=0)return;
@@ -83,8 +134,8 @@ public sealed class FinalRehearsal:MonoBehaviour
             leftStick=Vector2.ClampMagnitude(new Vector2(local.x,local.z)/(4.4f*dt),1),
             rightStick=Vector2.ClampMagnitude(axis/(115*dt),1),
             rightTrigger=shooting?1:0
-        }.WithButton(GamepadButton.West,t>=55.65f).WithButton(GamepadButton.South,Shot(73.5f));
-        InputState.Change(pad,state);
+        }.WithButton(GamepadButton.West,t>=55.65f).WithButton(GamepadButton.South,Shot(76.5f));
+        if(keys!=null)CheckInputs(local,axis,shooting,dt);else InputState.Change(pad,state);
         if(t>=check){
             Debug.Log($"[Route] {t:F2} {game.Pos:F2} hits {game.Hits}, returns {game.Deflected}, beam {game.Cuts}, recovery {game.FinishAge:F2}");
             check+=5;

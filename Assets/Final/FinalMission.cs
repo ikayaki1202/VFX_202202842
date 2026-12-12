@@ -33,7 +33,7 @@ public sealed class FinalMission : MonoBehaviour
     float Now=>Time.timeSinceLevelLoad;
     float alarmAt=-1, dragonAt=-1, endAt=-1, brokenAt=-1, lastHit=-100, fired=-100;
     float yaw,pitch=-3.2f,walk,step,changeAt=-10;
-    bool cutting;
+    bool cutting,acceptInput=true;
     int burnMarks;
     Vector3 cutPoint;
     Quaternion[] rest;
@@ -43,8 +43,9 @@ public sealed class FinalMission : MonoBehaviour
     Transform pistol;
     const float Speed=4.4f;
     const int Mask=1<<29;
-    public static Vector3 Seal => new Vector3(-3.8f,1.91f,23.5f);
-    public static Vector3 Relic => new Vector3(-3.8f,1.65f,27.2f);
+    public static readonly Quaternion West = Quaternion.Euler(0,-90,0);
+    public static Vector3 Seal => new Vector3(-11,1.94f,18.8f);
+    public static Vector3 Relic => new Vector3(-18.7f,1.79f,18.8f);
     public static Vector3 Pressure => new Vector3(0,2.15f,12.72f);
     public static Vector3 Scorch(float progress) => new Vector3(Mathf.Lerp(-1.9f,1.75f,progress),.071f,18.32f+.86f*Mathf.Sin(progress*3.14f));
     public Vector3 World(Vector3 p)=>Room.TransformPoint(p);
@@ -66,7 +67,9 @@ public sealed class FinalMission : MonoBehaviour
         for(int i=0;i<rest.Length;i++){
             var pivot=mid.swordPivots[i];
             rest[i]=pivot.localRotation;
-            trails[i]=pivot.InverseTransformPoint(mid.swordTrails[i].transform.position);
+            // Detailed knight sword is 2.10 m long with its centre 1.30 m above the hilt.
+            trails[i]=Vector3.up*2.345f;
+            mid.swordTrails[i].transform.position=pivot.TransformPoint(trails[i]);
         }
         mid.SampleAt(0,true);
         foreach(var obj in mid.arrows)if(obj)obj.gameObject.SetActive(false);
@@ -77,6 +80,10 @@ public sealed class FinalMission : MonoBehaviour
         UpdateEye();
     }
     void OnDisable(){if(!Assisted){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
+    void OnApplicationFocus(bool focus)
+    {
+        if(focus && acceptInput&&!Assisted&&!Application.isBatchMode){Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
+    }
     public void Enter(GameObject who)
     {
         if(Alarm || who!=agent.gameObject)return;
@@ -135,8 +142,8 @@ public sealed class FinalMission : MonoBehaviour
         }
         else if(k!=null && m!=null)
         {
-            if(k.escapeKey.wasPressedThisFrame){Cursor.lockState=CursorLockMode.None; Cursor.visible=true;}
-            if(m.leftButton.wasPressedThisFrame){Cursor.lockState=CursorLockMode.Locked; Cursor.visible=false;}
+            if(k.escapeKey.wasPressedThisFrame){acceptInput=false;Cursor.lockState=CursorLockMode.None; Cursor.visible=true;}
+            if(m.leftButton.wasPressedThisFrame){acceptInput=true;Cursor.lockState=CursorLockMode.Locked; Cursor.visible=false;}
             if(k.rKey.wasPressedThisFrame){
                 #if UNITY_EDITOR
                 UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(gameObject.scene.path,new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
@@ -145,7 +152,7 @@ public sealed class FinalMission : MonoBehaviour
                 #endif
                 return;
             }
-            if(Cursor.lockState==CursorLockMode.Locked){
+            if(acceptInput){
                 move=new Vector2(k.dKey.ReadValue()-k.aKey.ReadValue(),k.wKey.ReadValue()-k.sKey.ReadValue());
                 turn=m.delta.ReadValue()*.085f;
                 if(k.digit1Key.isPressed)selectBeam=false;
@@ -169,14 +176,22 @@ public sealed class FinalMission : MonoBehaviour
     void Move(Vector3 shift)
     {
         var p=Pos+shift;
-        if(Pos.z<10.8f&&p.z>=10.8f&&Mathf.Abs(p.x)>1.76f)p.z=10.799f;
-        if(Pos.z>=14.4f&&p.z<14.4f&&Mathf.Abs(p.x)>1.76f)p.z=14.4f;
-        if(Pos.z>=4.4f&&p.z<4.4f&&Mathf.Abs(p.x)>2.29f)p.z=4.4f;
-        float width=p.z<4.4f?2.29f:p.z<10.8f?4.1f:p.z<14.4f?1.76f:7.5f;
-        p.x=Mathf.Clamp(p.x,-width,width);
-        p.z=Mathf.Clamp(p.z,-7.5f,DoorOpen?(Open?25.91f:22.36f):12.04f);
-        if(Pos.z<=21.1f&&p.z>21.1f&&Mathf.Abs(p.x+3.8f)>1.32f)p.z=21.1f;
-        if(p.z>21.1f)p.x=Mathf.Clamp(p.x,-5.12f,-2.48f);
+        // Bridge, throat, nave and west transept are joined only at their open portals.
+        if(Pos.x< -8.95f){
+            p.z=Mathf.Clamp(p.z,17.48f,20.12f);
+        }else{
+            if(Pos.z<=10.68f&&p.z>10.68f&&Mathf.Abs(p.x)>1.72f)p.z=10.68f;
+            if(Pos.z>=14.45f&&p.z<14.45f&&Mathf.Abs(p.x)>1.72f)p.z=14.45f;
+            p.z=Mathf.Clamp(p.z,-7.5f,DoorOpen?21.42f:12.02f);
+            if(p.z<14.45f){
+                float w=p.z<=10.68f?2.28f:1.72f;
+                p.x=Mathf.Clamp(p.x,-w,w);
+            }else{
+                if(Mathf.Abs(p.z-18.8f)>1.32f)p.x=Mathf.Max(p.x,-8.95f);
+                p.x=Mathf.Min(7.5f,p.x);
+            }
+        }
+        p.x=Mathf.Max(p.x,Open?-16.83f:-9.96f);
         float dist=Vector3.Distance(p,Pos);
         walk+=dist;agent.localPosition=p;
         if(walk>step+.98f){step=walk;fx.Sound(FinalEffects.Cue.Step);}
@@ -186,7 +201,7 @@ public sealed class FinalMission : MonoBehaviour
         var t=Eye.transform;
         float relax=Ramp((Now-endAt)/1.62f);
         Vector3 eye=Pos+Vector3.up*(1.75f+.019f*Mathf.Sin(walk*6.2f));
-        if(endAt>=0)eye=Vector3.Lerp(eye,new Vector3(-3.72f,1.86f,23.79f),relax);
+        if(endAt>=0)eye=Vector3.Lerp(eye,Relic+new Vector3(3.67f,.088f,.02f),relax);
         Quaternion view=Room.rotation*Quaternion.Euler(pitch,yaw,0);
         if(endAt>=0)view=Quaternion.Slerp(view,Quaternion.LookRotation(World(Relic+Vector3.up*.46f)-World(eye)),relax);
         float kick=1-Ramp((Now-fired)/.19f);
@@ -271,8 +286,8 @@ public sealed class FinalMission : MonoBehaviour
         }
     }
     static bool captionBackground=true;
-    bool AtVault => Pos.z>=15.35f && Pos.x<=-2.45f && BreathAge>=7;
-    int Section => Pos.z<2.8f?0:Pos.z<13.1f?1:Pos.z>=23.6f?4:AtVault?3:2;
+    bool AtVault => BreathAge>=0 && (Pos.x<=-3.55f || (Pos.x<-.65f && Mathf.Abs(Mathf.DeltaAngle(yaw,-90))<28));
+    int Section => Pos.z<2.8f?0:Pos.z<13.1f?1:Pos.x<=-11.1f?4:AtVault?3:2;
     void ShowLabels()
     {
         // Each label follows its own world object. Keep only the current room's anchor visible.
@@ -280,14 +295,16 @@ public sealed class FinalMission : MonoBehaviour
         float side=Ramp((a-1.88f)/1.2f);
         var sentry=new Vector3(Mathf.Lerp(-2.15f,2.34f,side),1.93f,2.28f);
         labels[0].transform.localPosition=Vector3.Lerp(sentry,new Vector3(0,-.54f,6.55f),Ramp((a-4.65f)/1.49f));
-        labels[3].transform.localPosition=Seal-Vector3.up*(.88f*Ramp((Pos.z-19.75f)/2.93f));
-        labels[4].transform.localPosition=Relic-Vector3.up*.21f-Vector3.right*(FinishAge<0?0:1.27f*Ramp(FinishAge/1.53f));
+        labels[2].transform.localPosition=new Vector3(-.21f,.17f,19.15f)+Vector3.up*(.89f*(1-Ramp((BreathAge-1.88f)/2.12f)));
+        float approach=Ramp((-Pos.x-7.3f)/2.99f);
+        labels[3].transform.localPosition=Seal-Vector3.up*(1.19f*approach)-Vector3.forward*(2.17f*(1-approach));
+        labels[4].transform.localPosition=Relic-Vector3.up*.21f-Vector3.forward*(FinishAge<0?0:1.27f*Ramp(FinishAge/1.53f));
         int id=Section;
         for(int i=0;i<labels.Length;i++)labels[i].gameObject.SetActive(i==id);
         // This contrast plate is behind the unmodified FinalLabel, which supplies the yellow text.
         if(Keyboard.current!=null&&Keyboard.current.lKey.wasPressedThisFrame)captionBackground=!captionBackground;
         float height=id switch {0=>1.47f,1=>1.36f,2=>.76f,3=>1.34f,_=>1.32f};
-        float width=id switch {1=>243,3=>178,4=>216,_=>210};
+        float width=id switch {1=>264,3=>203,4=>238,_=>231};
         fx.Contrast(labels[id].transform.position+Vector3.up*height,width,captionBackground);
     }
     GUIStyle text,small;
@@ -304,13 +321,13 @@ public sealed class FinalMission : MonoBehaviour
 
         var old=GUI.matrix; GUI.matrix=Matrix4x4.Scale(new Vector3(Screen.width/1920f,Screen.height/1080f,1));
         int id=Section;
-        string[] titles={"감시 구역","수압 제어실","격리 구역","위상 차단막","유물 보관소"};
+        string[] titles={"파수꾼의 다리","봉인의 수문","용의 대성당","룬의 회랑","황금 제단"};
         string hint=id switch{
-            0=>Alarm?"침입 감지    /    경비 시스템 가동":"격리시설 재침투    /    용의 심장을 회수하라",
-            1=>DoorOpen?"수막 해제    /    격리 구역으로 진입":Hits==3?"제어장치 파괴    /    수압 저하":"권총으로 수막 중앙 제어장치 파괴     "+Hits+" / 3",
-            2=>BreathAge<0?"격리 구역 진입":BreathAge<2.98f?"고열 감지    /    우측으로 회피":BreathAge<6.6f?"화염 분사    /    접근 주의":"화염 소멸    /    좌측 유물 보관소로 이동",
-            3=>Open?"통로 개방    /    유물 보관소로 진입":Cuts==4?"실드 붕괴":Beam?"위상 빔    /    절단 진행률   "+Cuts*25+"%":Deflected>0?"탄환 반사    /    위상 빔으로 전환":"보관소 봉쇄    /    실드 확인",
-            _=>FinishAge<0?"유물 조준    /    회수 장치 작동":FinishAge<2?"공명 에너지 동기화":FinishAge<5?"유물 전송 중":"용의 심장 회수 성공    /    작전 완료"
+            0=>Alarm?"파수꾼의 경보    /    수문으로 이동":"푸른 성당의 봉인    /    용의 심장을 회수하라",
+            1=>DoorOpen?"수막 해제    /    성당으로 진입":Hits==3?"제어장치 파괴    /    수압 저하":"권총으로 수막 중앙 제어장치 파괴     "+Hits+" / 3",
+            2=>BreathAge<0?"성당 진입":BreathAge<2.98f?"고열 감지    /    우측으로 회피":BreathAge<6.6f?"화염 분사    /    접근 주의":"화염 소멸    /    왼쪽 룬의 회랑으로 이동",
+            3=>Open?"통로 개방    /    황금 제단으로 이동":Cuts==4?"실드 붕괴":Beam?"위상 빔    /    절단 진행률   "+Cuts*25+"%":Deflected>0?"탄환 반사    /    위상 빔으로 전환":"회랑 봉쇄    /    실드 확인",
+            _=>FinishAge<0?"용의 심장 조준    /    회수 장치 작동":FinishAge<2?"공명 에너지 동기화":FinishAge<5?"유물 회수 중":"용의 심장 회수 성공    /    작전 완료"
         };
         GUI.color=new Color(.009f,.013f,.024f,.94f); GUI.DrawTexture(new Rect(0,0,1920,62),Texture2D.whiteTexture);
         GUI.DrawTexture(new Rect(0,1016,1920,64),Texture2D.whiteTexture);

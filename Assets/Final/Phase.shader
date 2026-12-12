@@ -21,8 +21,8 @@ Shader "DragonTreasure/Phase"
    float _Mode,_Phase;
    CBUFFER_END
    struct A {float4 p:POSITION; float4 c:COLOR; float2 uv:TEXCOORD0;};
-   struct V {float4 p:SV_POSITION; float4 c:COLOR; float2 uv:TEXCOORD0;};
-   V vert(A i) {V o; o.p=TransformObjectToHClip(i.p.xyz);o.c=i.c*_Tint;o.uv=i.uv;return o;}
+   struct V {float4 p:SV_POSITION; float4 c:COLOR; float2 uv:TEXCOORD0;float seed:TEXCOORD1;};
+   V vert(A i) {V o; o.p=TransformObjectToHClip(i.p.xyz);o.c=i.c*_Tint;o.uv=i.uv;o.seed=dot(TransformObjectToWorld(float3(0,0,0)),float3(5.37,.36,3.71));return o;}
    float hash(float2 p) { float3 p3=frac(p.xyx*float3(.1091,.1031,.0973)); p3+=dot(p3,p3.yzx+33.33);return frac((p3.x+p3.y)*p3.z);}
    float noise(float2 p) {
      float2 i=floor(p), f=frac(p);f=f*f*(3-2*f);
@@ -63,7 +63,42 @@ Shader "DragonTreasure/Phase"
      }else if(_Mode<7.5){
         float rays=pow(saturate(noise(float2(a*48,T*.8))),4);
         s=(.23+1.6*rays)*bell(r,4)+bell(r,68)*.8;
-     }else return half4(C,i.c.a);
+     }else if(_Mode<8.5) return half4(C,i.c.a);
+     else if(_Mode<9.5){
+        float y=i.uv.y;
+        float2 q=float2(p.x*2.1+i.seed,y*3.23-T*2.81);
+        float n=fb(q);float n2=fb(q*1.8+float2(10,-T*.52));
+        float x=abs(p.x+(n-.5)*y*1.25);
+        float body=saturate(.83-y+(.5-y)*.34+n2*.58-.35-x*(1.14+.49*y));
+        float flame=smoothstep(.04,.16,body)+smoothstep(.16,.58,body)*2.4;
+        return half4(lerp(float3(2.2,.16,.012),float3(2.45,1.31,.25),smoothstep(.09,.66,body))*flame+float3(.3,.051,.007)*bell(r,3.69),0);
+     }
+     else if(_Mode<10.5){
+        float2 q=float2(p.x*8,i.uv.y*1.84+T*1.5);
+        float w=fb(q*.95);
+        float m=fb(float2(p.x*33+w*.6,q.y*.87+T*.4));
+        float edge=pow(abs(p.x),9)+pow(abs(p.y),8);
+        float streak=pow(saturate(m*1.34),6)*.91+pow(saturate(w*1.16),5)*.47;
+        float h=saturate(.53+edge*.46+streak*.45)*i.c.a;
+        float dust=bell(r-frac(T*.6)*1.32,480)*.13;
+        return half4((float3(.004,.041,.099)+float3(.021,.79,1.46)*(streak+edge*.26+dust))*h,h);
+     }else if(_Mode<11.5){
+        float n=fb(p*4.2+float2(.02,T*.31));
+        float L=pow(saturate(1-abs(cos(a*4))*r),12);
+        float ring=bell(r-.882,3300)+.52*bell(r-.736,13000);
+        float radial=abs(frac(a*3.81972+T*.049)-.5);
+        float diamond=bell(radial*.3+abs(r-.817)-.071,29300);
+        float bevel=abs(p.x)+abs(p.y);
+        float design=(bell(bevel-.28,8000)+bell(bevel-.18,4300)*.7+L*bell(r,13)+diamond*.74+ring)*.39;
+        float h=saturate(2.2-2.35*r)*i.c.a;
+        float field=(.15+.54*n*n+bell(r-.69,32)*n)*.48;
+        return half4(i.c.rgb*(field+design)*h,h*.83);
+     }else{
+        float v=i.uv.y;
+        float shaft=abs(p.x)*(1.2+v*2.2);
+        float fl=fb(float2(p.x*9+sin(T+v)*.44,T*.21));
+        s=(.19+.72*fl*fl)*bell(shaft,2)*smoothstep(.01,.73,v);
+     }
      return half4(C*s,0);
    }
    ENDHLSL

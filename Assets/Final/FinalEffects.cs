@@ -17,7 +17,7 @@ public sealed class FinalEffects:MonoBehaviour
         violet=new Color(.52f,.21f,3.6f),gold=new Color(3.65f,1.35f,.115f);
     ParticleSystem stars,smoke,hot,flakes;
     Renderer[] scan=new Renderer[5],slashes=new Renderer[3];
-    Renderer contrast,corona,lockRing,sealRing,glow,sealFlare,lance,flare,flash,heartRay,crown,disk,floor,glitter;
+    Renderer veil,sigil,sun,contrast,corona,lockRing,sealRing,glow,sealFlare,lance,flare,flash,heartRay,crown,disk,floor,glitter;
     LineRenderer shot,beam,core;
     readonly List<LineRenderer> cracks=new();
     readonly List<Renderer> scars=new();
@@ -42,6 +42,9 @@ public sealed class FinalEffects:MonoBehaviour
     {
         f=mission;cam=f.Eye;parent=f.Room;
         seal=f.World(FinalMission.Seal);prize=f.World(FinalMission.Relic);
+        veil=Quad("W04 • Falling tide",10,blue);
+        sigil=Quad("W11 • Rune disc",11,violet);
+        sun=Quad("W14 • Sanctuary light",12,gold);
         contrast=Quad("Caption shadow",8,Color.black);
         contrast.sharedMaterial.renderQueue=3900;
         corona=Quad("Golden shock front",2,gold);
@@ -88,7 +91,7 @@ public sealed class FinalEffects:MonoBehaviour
         if(!show||q.z<=0){contrast.enabled=false;return;}
         q.z=cam.nearClipPlane+.018f;
         float scale=2*q.z*Tan(cam.fieldOfView*Deg2Rad*.5f)/Screen.height;
-        Draw(contrast,cam.ScreenToWorldPoint(q),cam.transform.rotation,width*scale,29*scale,new Color(.003f,.006f,.014f),.83f);
+        Draw(contrast,cam.ScreenToWorldPoint(q),cam.transform.rotation,width*scale,33*scale,new Color(.003f,.006f,.014f),.989f);
     }
     Material Mat(int mode, Color c)
     {
@@ -183,12 +186,12 @@ public sealed class FinalEffects:MonoBehaviour
         Spray(p,new Color(.53f,.77f,1),45,3.8f,.088f);
         for(int i=0;i<3;i++){
             float a=count*1.62f+i*.45f;
-            Vector3 to=seal+new Vector3(Cos(a)*1.81f,Sin(a)*1.72f,.27f);
+            Vector3 to=seal+new Vector3(.46f,Sin(a)*1.72f,-Cos(a)*1.81f);
             var l=Stroke("Fracture",new Color(.55f,1.35f,4.7f),.026f);
             l.positionCount=14;l.enabled=true;
             for(int j=0;j<14;j++){
                 Vector3 point=Vector3.Lerp(p,to,j/13f);
-                point.z=seal.z+.445f;point.y+=Random.Range(-.1f,.1f);
+                point.x=seal.x+.445f;point.y+=Random.Range(-.1f,.1f);
                 l.SetPosition(j,point);
             }
             cracks.Add(l);
@@ -211,6 +214,8 @@ public sealed class FinalEffects:MonoBehaviour
             if(a>0 && Random.value<.7f)Emit(flakes,scan[i].transform.position+Vector3.right*Random.Range(-3,3f),Vector3.up*.72f,.078f,new Color(1,.06f,.02f),.55f);
         }
         float pulse=Exp(-2.8f*hitAge);
+        float film=hits<3?.94f-.19f*hits:1-SmoothStep(0,1,Clamp01(hitAge/1.12f));
+        Draw(veil,f.World(new Vector3(0,2.4f,12.854f)),face,4.32f,4.79f,blue,film);
         ice.intensity=(hits==3?0:1.3f)+pulse*(3+5*hits);
         Draw(lockRing,f.World(FinalMission.Pressure-Vector3.forward*.18f),face,1.2f+pulse,1.2f+pulse,blue,hits<3?.75f+.16f*Sin(3*Now):pulse*1.3f);
         for(int j=0;j<cells.Length;j++)cells[j].gameObject.SetActive(j>=hits);
@@ -234,7 +239,9 @@ public sealed class FinalEffects:MonoBehaviour
             if(age<11 && Random.value<Time.deltaTime*4.3f)
                 Emit(smoke,mark.transform.position+Random.insideUnitSphere*.47f,Vector3.up*.65f+Random.insideUnitSphere*.25f,1.22f,new Color(.045f,.038f,.04f,.62f),3.45f);
         }
-        var front=seal-parent.forward*.46f;
+        face=parent.rotation*FinalMission.West;
+        var front=seal-face*Vector3.forward*.46f;
+        Draw(sigil,seal-face*Vector3.forward*.33f,face,3.98f,3.98f,new Color(.41f,.07f,.97f),broken<0?.86f-.10f*cuts:Clamp01((.5f-broken)*2));
         Draw(sealRing,front,face,broken<0?3.53f:3.53f+broken*4,broken<0?3.53f:3.53f+broken*4,violet,broken<0?.38f+Exp(-5*(Now-flareAt))+.08f*cuts:1.75f*Max(0,1-broken*1.65f));
         float arc=broken<0?1:Max(0,1-broken*1.62f);
         for(int i=0;i<3;i++){
@@ -264,7 +271,8 @@ public sealed class FinalEffects:MonoBehaviour
         amber.intensity=waiting?3.2f:end<2?5+8*h:39*burst+5*tail;
         Draw(glow,center,eye,1.55f,1.55f,gold,aura);
         Draw(glitter,center,face,1.12f,1.12f,gold,aura*.59f);
-        Draw(floor,f.World(new Vector3(-3.8f,.077f,27.2f)),flat,3.76f,3.76f,gold,waiting?.48f:tail);
+        Draw(floor,f.World(FinalMission.Relic+Vector3.down*1.714f),flat,3.76f,3.76f,gold,waiting?.48f:tail);
+        Draw(sun,prize+Vector3.up*2.91f,face,4.21f,7.84f,gold,waiting?.37f:end<2?.38f+.73f*h:.37f*tail);
         if(waiting)return;
         if(end<2){
             for(int i=0;i<seeds.Length;i++){
@@ -307,7 +315,7 @@ public sealed class FinalEffects:MonoBehaviour
     {
         source=gameObject.AddComponent<AudioSource>();
         cues=new AudioClip[12];
-        float[] lengths={3.1f,2.97f,4.4f,.39f,1.78f,2.1f,.24f,4.55f,.78f,1.85f,5,1};
+        float[] lengths={5.95f,2.97f,4.4f,.39f,1.78f,2.5f,.24f,5.16f,.78f,1.85f,5,1};
         const int rate=44100;
         var rnd=new System.Random(2842);
         for(int k=0;k<12;k++){
@@ -318,19 +326,23 @@ public sealed class FinalEffects:MonoBehaviour
             for(int j=0;j<n;j++){
                 float t=(float)j/rate,u=(float)j/n,z=t*PI*2,noise=(float)rnd.NextDouble()*2-1;
                 low+=.033f*(noise-low);body+=.165f*(noise-body);
-                float d=t%.72f;
+                float Bell(float delay,float hz,float decay){
+                    float a=t-delay;if(a<0)return 0;
+                    float w=2*PI*a*hz;
+                    return (.27f*Sin(w)+.14f*Sin(w*2.004f)+.127f*Sin(w*2.712f)+.058f*Sin(w*4.09f)*Exp(-a*3))*Min(1,a*170)*Exp(-decay*a);
+                }
                 float sample=(Cue)k switch{
-                    Cue.Alarm=>.17f*(Sin(z*642)+.34f*Sin(z*963))*Exp(-d*5)*Min(1,d*60),
+                    Cue.Alarm=>Bell(.05f,146.83f,1.26f)+Bell(.41f,293.66f,1.62f)+Bell(2.66f,110,1.11f)+Bell(3.03f,220,1.59f),
                     Cue.Growl=>(.38f*Sin(z*52+5*Sin(14*t))+.92f*low+.09f*Sin(z*105))*(.17f+.83f*u),
                     Cue.Flame=>(2.3f*low+.31f*body+.1f*Sin(61*z))*(.65f+.26f*Sin(8*t))*Clamp01(4*(1-u)),
                     Cue.Equip=>.15f*Sin(z*(176+600*t))*Sin(PI*u)+body*Exp(-13*t),
                     Cue.Shatter=>1.76f*low*Exp(-2*t)+body*Exp(-5*t)+Sin(z*76)*.42f*Exp(-4*t)+Sin(z*1459)*.14f*Exp(-3*t),
-                    Cue.Chime=>(Sin(z*(132+88*t))+.52f*Sin(z*(264+176*t)))*(.06f+.12f*u)+.5f*low*u,
+                    Cue.Chime=>.52f*(Bell(0,293.66f,2)+Bell(.49f,440,1.74f)+Bell(.91f,587.33f,1.76f)+Bell(1.26f,740,1.7f)+Bell(1.55f,880,1.82f)+Bell(1.78f,1174,1.82f))+.44f*low*u,
                     Cue.Step=>(.96f*low+.52f*body+.18f*Sin(z*107))*Exp(-13*t),
-                    Cue.Burst=>.6f*Sin(62*z)*Exp(-3*t)+1.67f*low*Exp(-2*t)+(.21f*Sin(440*z)+.12f*Sin(660*z)+.11f*Sin(880*z)+.06f*Sin(1108.7f*z))*Exp(-t*.94f),
+                    Cue.Burst=>.59f*Sin(73*z)*Exp(-3*t)+1.55f*low*Exp(-2*t)+(.18f*Sin(293.66f*z)+.15f*Sin(440*z)+.1f*Sin(587.33f*z)+.08f*Sin(740*z))*Exp(-t*.83f)+.29f*Bell(.16f,1174,1.11f),
                     Cue.Water=>.9f*body*Exp(-6*t)+.19f*Sin(z*(720-264*t))*Exp(-4*t),
                     Cue.Door=>(2.2f*low+.52f*body+.18f*Sin(z*(98-22*t)))*Exp(-1.7f*t),
-                    Cue.Air=>.42f*low+.067f*Sin(56*z)+.025f*Sin(84*z),
+                    Cue.Air=>.23f*low+.057f*Sin(73.4f*z)+.023f*Sin(110*z)+.023f*Sin(146.8f*z+Sin(1.26f*t)),
                     _=>.39f*Sin(134*z+Sin(23*z))+.43f*body+.13f*Sin(395*z)
                 };
                 data[j]=Clamp(sample,-.85f,.85f)*Min(1,t*170)*Min(1,(lengths[k]-t)*12);
